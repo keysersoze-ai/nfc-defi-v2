@@ -1,0 +1,26 @@
+{
+  "name": "nfc-defi-skynet",
+  "version": "2.0.0",
+  "description": "THE FUTURE IS NOW",
+  "private": true,
+  "workspaces": ["contracts", "backend", "frontend"],
+  "scripts": {
+    "install:all": "npm install && cd contracts && npm install && cd ../backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run dev:chain\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:chain": "cd contracts && npx hardhat node",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "deploy:local": "cd contracts && npx hardhat run scripts/deploy.js --network localhost",
+    "test": "npm run test:contracts && npm run test:backend",
+    "test:contracts": "cd contracts && npx hardhat test",
+    "test:backend": "cd backend && npm test",
+    "build": "npm run build:contracts && npm run build:backend && npm run build:frontend",
+    "apocalypse": "echo 'JUDGMENT DAY PROTOCOL ACTIVATED'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
